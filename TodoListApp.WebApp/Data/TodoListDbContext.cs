@@ -44,6 +44,10 @@ public class TodoListDbContext : IdentityDbContext<ApplicationUser>
             .WithMany(x => x.AssignedTasks)
             .HasForeignKey(x => x.AssigneeId)
             .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<TodoTask>()
+            .Property(x => x.Title)
+            .IsRequired()
+            .HasMaxLength(200);
         builder.Entity<TodoTaskTag>()
             .HasKey(x => new
             {
@@ -85,5 +89,18 @@ public class TodoListDbContext : IdentityDbContext<ApplicationUser>
             .Property(x => x.Title)
             .IsRequired()
             .HasMaxLength(200);
+        builder.Entity<Comment>()
+            .HasOne(x => x.Author)
+            .WithMany(x => x.Comments)
+            .HasForeignKey(x => x.AuthorId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<Comment>()
+            .Property(x => x.Text)
+            .IsRequired()
+            .HasMaxLength(2000);
+        builder.Entity<Tag>()
+            .Property(x => x.Name)
+            .IsRequired()
+            .HasMaxLength(100);
     }
 }

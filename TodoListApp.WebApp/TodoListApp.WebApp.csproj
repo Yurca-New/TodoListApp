@@ -8,6 +8,8 @@
     <AnalysisMode>AllEnabledByDefault</AnalysisMode>
     <AnalysisLevel>latest</AnalysisLevel>
     <CodeAnalysisTreatWarningsAsErrors>false</CodeAnalysisTreatWarningsAsErrors>
+    <!-- StyleCop reports SA1516 without a source location in this project. -->
+    <NoWarn>$(NoWarn);SA1516</NoWarn>
     <UserSecretsId>3673e32a-c0d6-4f97-ad87-536e4a4a5ab0</UserSecretsId>
   </PropertyGroup>
 

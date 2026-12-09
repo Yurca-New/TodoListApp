@@ -1,8 +1,8 @@
 namespace TodoListApp.WebApp.Models;
 
-public class ErrorViewModel
+internal sealed class ErrorViewModel
 {
     public string? RequestId { get; set; }
 
-    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+    public bool ShowRequestId => !string.IsNullOrEmpty(this.RequestId);
 }

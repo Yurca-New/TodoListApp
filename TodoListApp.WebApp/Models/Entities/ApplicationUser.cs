@@ -4,15 +4,15 @@ namespace TodoListApp.WebApp.Models.Entities;
 
 public class ApplicationUser : IdentityUser
 {
-    public ICollection<TodoList> OwnedLists { get; set; }
+    public ICollection<TodoList> OwnedLists { get; }
         = new List<TodoList>();
 
-    public ICollection<TodoTask> AssignedTasks { get; set; }
+    public ICollection<TodoTask> AssignedTasks { get; }
         = new List<TodoTask>();
 
-    public ICollection<Comment> Comments { get; set; }
+    public ICollection<Comment> Comments { get; }
         = new List<Comment>();
 
-    public ICollection<TodoListAccess> SharedLists { get; set; }
+    public ICollection<TodoListAccess> SharedLists { get; }
         = new List<TodoListAccess>();
 }

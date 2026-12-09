@@ -12,9 +12,9 @@ public class TodoList
 
     public ApplicationUser Owner { get; set; } = null!;
 
-    public ICollection<TodoTask> Tasks { get; set; }
+    public ICollection<TodoTask> Tasks { get; }
         = new List<TodoTask>();
 
-    public ICollection<TodoListAccess> SharedAccess { get; set; }
+    public ICollection<TodoListAccess> SharedAccess { get; }
         = new List<TodoListAccess>();
 }

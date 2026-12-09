@@ -6,6 +6,6 @@ public class Tag
 
     public string Name { get; set; } = string.Empty;
 
-    public ICollection<TodoTaskTag> TodoTaskTags { get; set; }
+    public ICollection<TodoTaskTag> TodoTaskTags { get; }
         = new List<TodoTaskTag>();
 }

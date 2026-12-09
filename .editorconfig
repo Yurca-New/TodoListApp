@@ -335,3 +335,7 @@ dotnet_diagnostic.SA1618.severity = none
 dotnet_diagnostic.SA1625.severity = none
 # Файл должен иметь заголовок
 dotnet_diagnostic.SA1633.severity = none
+
+# Сущности EF Core и типы их публичных свойств сохраняют публичную доступность.
+[TodoListApp.WebApp/Models/{Entities,Enums}/**.cs]
+dotnet_diagnostic.CA1515.severity = none

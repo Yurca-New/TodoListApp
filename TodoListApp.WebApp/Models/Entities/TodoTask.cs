@@ -25,7 +25,7 @@ public class TodoTask
 
     public ApplicationUser Assignee { get; set; } = null!;
 
-    public ICollection<TodoTaskTag> TodoTaskTags { get; set; } = new List<TodoTaskTag>();
+    public ICollection<TodoTaskTag> TodoTaskTags { get; } = new List<TodoTaskTag>();
 
-    public ICollection<Comment> Comments { get; set; } = new List<Comment>();
+    public ICollection<Comment> Comments { get; } = new List<Comment>();
 }

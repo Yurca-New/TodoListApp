@@ -304,6 +304,11 @@ namespace TodoListApp.WebApp.Migrations
                     b.Property<string>("UserId")
                         .HasColumnType("text");
 
+                    b.Property<int>("AccessType")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
                     b.HasKey("TodoListId", "UserId");
 
                     b.HasIndex("UserId");

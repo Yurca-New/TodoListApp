@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using TodoListApp.WebApp.Models.Entities;
+using TodoListApp.WebApp.Models.Enums;
 
 namespace TodoListApp.WebApp.Data;
 
@@ -102,5 +103,9 @@ public class TodoListDbContext : IdentityDbContext<ApplicationUser>
             .Property(x => x.Name)
             .IsRequired()
             .HasMaxLength(100);
+        builder.Entity<TodoListAccess>()
+            .Property(x => x.AccessType)
+            .IsRequired()
+            .HasDefaultValue(TodoListAccessType.Viewer);
     }
 }

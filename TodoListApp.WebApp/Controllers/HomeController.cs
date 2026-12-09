@@ -1,8 +1,8 @@
+namespace TodoListApp.WebApp.Controllers;
+
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using TodoListApp.WebApp.Models;
-
-namespace TodoListApp.WebApp.Controllers;
 
 public class HomeController : Controller
 {

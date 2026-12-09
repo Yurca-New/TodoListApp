@@ -1,0 +1,337 @@
+# Основные параметры EditorConfig
+root = true
+# Все файлы
+[*]
+charset = utf-8
+indent_style = space
+trim_trailing_whitespace = true
+# Файлы кода
+[*.{cs,csx}]
+indent_size = 4
+insert_final_newline = true
+# Файлы проектов
+[*.{csproj,vcxproj,vcxproj.filters,proj,projitems,shproj}]
+indent_size = 2
+# JSON-файлы
+[*.json]
+indent_size = 2
+# Соглашения кодирования .NET
+[*.{cs}]
+# Организация директив using
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+# Предпочтения квалификации this.
+dotnet_style_qualification_for_field = true:suggestion
+dotnet_style_qualification_for_property = true:suggestion
+dotnet_style_qualification_for_method = true:suggestion
+dotnet_style_qualification_for_event = true:suggestion
+# Ключевые слова языка или типы BCL
+dotnet_style_predefined_type_for_locals_parameters_members = true:silent
+dotnet_style_predefined_type_for_member_access = true:silent
+# Скобки
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:silent
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:silent
+# Модификаторы
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:silent
+dotnet_style_readonly_field = true:suggestion
+# Выражения
+dotnet_style_object_initializer = true:suggestion
+dotnet_style_collection_initializer = true:suggestion
+dotnet_style_explicit_tuple_names = true:suggestion
+dotnet_style_null_propagation = true:suggestion
+dotnet_style_coalesce_expression = true:suggestion
+dotnet_style_prefer_is_null_check_over_reference_equality_method = true:silent
+dotnet_style_prefer_inferred_tuple_names = true:suggestion
+dotnet_style_prefer_inferred_anonymous_type_member_names = true:suggestion
+dotnet_style_prefer_auto_properties = true:silent
+dotnet_style_prefer_conditional_expression_over_assignment = true:silent
+dotnet_style_prefer_conditional_expression_over_return = true:silent
+# Соглашения именования
+# Определения стилей
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+# Используйте PascalCase для константных полей
+dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = suggestion
+dotnet_naming_rule.constant_fields_should_be_pascal_case.symbols = constant_fields
+dotnet_naming_rule.constant_fields_should_be_pascal_case.style = pascal_case_style
+dotnet_naming_symbols.constant_fields.applicable_kinds = field
+dotnet_naming_symbols.constant_fields.applicable_accessibilities = *
+dotnet_naming_symbols.constant_fields.required_modifiers = const
+# Соглашения кодирования C#
+[*.cs]
+# Предпочтения var
+csharp_style_var_for_built_in_types = true:silent
+csharp_style_var_when_type_is_apparent = true:silent
+csharp_style_var_elsewhere = true:silent
+# Члены с телом-выражением
+csharp_style_expression_bodied_methods = false:silent
+csharp_style_expression_bodied_constructors = false:silent
+csharp_style_expression_bodied_operators = false:silent
+csharp_style_expression_bodied_properties = true:silent
+csharp_style_expression_bodied_indexers = true:silent
+csharp_style_expression_bodied_accessors = true:silent
+# Сопоставление с образцом
+csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
+csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+# Проверки null
+csharp_style_throw_expression = true:suggestion
+csharp_style_conditional_delegate_call = true:suggestion
+# Модификаторы
+csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:suggestion
+# Выражения
+csharp_prefer_braces = true:suggestion
+csharp_style_deconstructed_variable_declaration = true:suggestion
+csharp_prefer_simple_default_expression = true:suggestion
+csharp_style_prefer_local_over_anonymous_function = true:suggestion
+csharp_style_inlined_variable_declaration = true:suggestion
+csharp_style_namespace_declarations = file_scoped
+# Правила форматирования C#
+# Переносы строк
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+csharp_new_line_before_members_in_object_initializers = true
+csharp_new_line_before_members_in_anonymous_types = true
+csharp_new_line_between_query_expression_clauses = true
+# Отступы
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+csharp_indent_labels = flush_left
+# Пробелы
+csharp_space_after_cast = false
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_between_parentheses = false
+csharp_space_before_colon_in_inheritance_clause = true
+csharp_space_after_colon_in_inheritance_clause = true
+csharp_space_around_binary_operators = before_and_after
+csharp_space_between_method_declaration_empty_parameter_list_parentheses = false
+csharp_space_between_method_call_name_and_opening_parenthesis = false
+csharp_space_between_method_call_empty_parameter_list_parentheses = false
+csharp_space_after_comma = true
+csharp_space_after_dot = false
+# Переносы
+csharp_preserve_single_line_statements = true
+csharp_preserve_single_line_blocks = true
+csharp_using_directive_placement = outside_namespace
+
+# Правила стиля кода
+
+[*.cs]
+# Удалить квалификацию this или Me
+dotnet_diagnostic.IDE0003.severity = warning
+# Добавить квалификацию this или Me
+dotnet_diagnostic.IDE0009.severity = warning
+# Использовать ключевые слова языка вместо имён типов платформы
+dotnet_diagnostic.IDE0049.severity = error
+# Упорядочить модификаторы
+dotnet_diagnostic.IDE0036.severity = warning
+# Добавить модификаторы доступа
+dotnet_diagnostic.IDE0040.severity = warning
+# Добавить модификатор readonly
+dotnet_diagnostic.IDE0044.severity = warning
+# Сделать локальную функцию статической
+dotnet_diagnostic.IDE0062.severity = warning
+# Удалить лишние скобки
+dotnet_diagnostic.IDE0047.severity = warning
+# Добавить скобки для ясности
+dotnet_diagnostic.IDE0048.severity = warning
+# Добавить отсутствующие варианты switch
+dotnet_diagnostic.IDE0010.severity = error
+# Использовать инициализаторы объектов
+dotnet_diagnostic.IDE0017.severity = warning
+# Использовать инициализаторы коллекций
+dotnet_diagnostic.IDE0028.severity = warning
+# Использовать автоматически реализуемое свойство
+dotnet_diagnostic.IDE0032.severity = warning
+# Упростить интерполяцию
+dotnet_diagnostic.IDE0071.severity = error
+# Упростить условное выражение
+dotnet_diagnostic.IDE0075.severity = error
+# Преобразовать typeof в nameof
+dotnet_diagnostic.IDE0082.severity = error
+# Использовать пространство имён с блочной областью видимости
+dotnet_diagnostic.IDE0160.severity = error
+# Использовать сопоставление с образцом вместо as с проверкой null
+dotnet_diagnostic.IDE0019.severity = warning
+# Использовать сопоставление с образцом вместо is и приведения с переменной
+dotnet_diagnostic.IDE0020.severity = warning
+# Использовать сопоставление с образцом вместо is и приведения без переменной
+dotnet_diagnostic.IDE0038.severity = warning
+# Упростить шаблон свойства
+dotnet_diagnostic.IDE0170.severity = warning
+# Добавить фигурные скобки
+dotnet_diagnostic.IDE0011.severity = error
+# Использовать простую инструкцию using
+dotnet_diagnostic.IDE0063.severity = warning
+# Размещение директив using
+dotnet_diagnostic.IDE0065.severity = error
+# Пространство имён не соответствует структуре папок
+dotnet_diagnostic.IDE0130.severity = error
+# Упростить имя
+dotnet_diagnostic.IDE0001.severity = warning
+# Упростить доступ к члену
+dotnet_diagnostic.IDE0002.severity = warning
+# Удалить лишнее приведение
+dotnet_diagnostic.IDE0004.severity = warning
+# Удалить лишние директивы using
+dotnet_diagnostic.IDE0005.severity = warning
+# Удалить недостижимый код
+dotnet_diagnostic.IDE0035.severity = error
+# Удалить неиспользуемый закрытый член
+dotnet_diagnostic.IDE0051.severity = warning
+# Удалить закрытый член, значение которого не читается
+dotnet_diagnostic.IDE0052.severity = warning
+# Удалить ненужное значение выражения
+dotnet_diagnostic.IDE0058.severity = warning
+# Удалить ненужное присваивание
+dotnet_diagnostic.IDE0059.severity = warning
+# Удалить неиспользуемый параметр (замена CA1801)
+dotnet_diagnostic.IDE0060.severity = error
+# Удалить ненужное подавление предупреждения
+dotnet_diagnostic.IDE0079.severity = warning
+# Удалить ненужный оператор подавления
+dotnet_diagnostic.IDE0080.severity = warning
+# Удалить ненужный оператор равенства
+dotnet_diagnostic.IDE0100.severity = error
+# Удалить ненужное отбрасывание значения
+dotnet_diagnostic.IDE0110.severity = error
+# Правило форматирования
+dotnet_diagnostic.IDE0055.severity = warning
+
+# Правила качества кода
+
+[*.cs]
+# Помечать сборки атрибутом CLSCompliantAttribute
+dotnet_diagnostic.CA1014.severity = none
+# Не перехватывать общие типы исключений
+dotnet_diagnostic.CA1031.severity = error
+# Реализовать стандартные конструкторы исключений
+dotnet_diagnostic.CA1032.severity = error
+# Не перегружать оператор равенства для ссылочных типов
+dotnet_diagnostic.CA1046.severity = error
+# Не передавать литералы как локализуемые параметры
+dotnet_diagnostic.CA1303.severity = none
+# Использовать nameof вместо строки
+dotnet_diagnostic.CA1507.severity = error
+# Избегать мёртвого условного кода
+dotnet_diagnostic.CA1508.severity = error
+# Идентификаторы не должны содержать подчёркивания
+dotnet_diagnostic.CA1707.severity = error
+# Идентификаторы должны различаться не только регистром
+dotnet_diagnostic.CA1708.severity = error
+# Идентификаторы не должны иметь неправильные суффиксы
+dotnet_diagnostic.CA1711.severity = error
+# Не добавлять имя типа в начало значений enum
+dotnet_diagnostic.CA1712.severity = error
+# Идентификаторы должны иметь правильный префикс
+dotnet_diagnostic.CA1715.severity = error
+# Идентификаторы не должны совпадать с ключевыми словами
+dotnet_diagnostic.CA1716.severity = error
+# Имена свойств не должны совпадать с методами get
+dotnet_diagnostic.CA1721.severity = error
+# Имена типов не должны совпадать с пространствами имён
+dotnet_diagnostic.CA1724.severity = error
+# Имена параметров должны совпадать с базовым объявлением
+dotnet_diagnostic.CA1725.severity = error
+# Не игнорировать результаты методов
+dotnet_diagnostic.CA1806.severity = error
+# Не ожидать Task напрямую
+dotnet_diagnostic.CA2007.severity = none
+# Проверять неиспользуемые параметры
+dotnet_diagnostic.CA1801.severity = error
+# Правильно создавать исключения аргументов
+dotnet_diagnostic.CA2208.severity = error
+# Неконстантные поля не должны быть видимыми
+dotnet_diagnostic.CA2211.severity = error
+# Не выбрасывать исключения в блоках обработки исключений
+dotnet_diagnostic.CA2219.severity = error
+
+# Правила StyleCop
+
+[*.cs]
+# Анализ XML-комментариев отключён
+dotnet_diagnostic.SA0001.severity = none
+# Правильные пробелы вокруг запятых
+dotnet_diagnostic.SA1001.severity = warning
+# Правильные пробелы вокруг точек с запятой
+dotnet_diagnostic.SA1002.severity = warning
+# Правильные пробелы вокруг символов
+dotnet_diagnostic.SA1003.severity = warning
+# Правильные пробелы у открывающих круглых скобок
+dotnet_diagnostic.SA1008.severity = warning
+# Правильные пробелы у закрывающих круглых скобок
+dotnet_diagnostic.SA1009.severity = warning
+# Правильные пробелы у открывающих квадратных скобок
+dotnet_diagnostic.SA1010.severity = warning
+# Правильные пробелы у закрывающих квадратных скобок
+dotnet_diagnostic.SA1011.severity = warning
+# Правильные пробелы у открывающих фигурных скобок
+dotnet_diagnostic.SA1012.severity = warning
+# Правильные пробелы у закрывающих фигурных скобок
+dotnet_diagnostic.SA1013.severity = warning
+# Правильные пробелы у открывающих скобок обобщённых типов
+dotnet_diagnostic.SA1014.severity = warning
+# Правильные пробелы у закрывающих скобок обобщённых типов
+dotnet_diagnostic.SA1015.severity = warning
+# Правильные пробелы у открывающих скобок атрибутов
+dotnet_diagnostic.SA1016.severity = warning
+# Правильные пробелы у закрывающих скобок атрибутов
+dotnet_diagnostic.SA1017.severity = warning
+# Перед символом nullable-типа не должно быть пробела
+dotnet_diagnostic.SA1018.severity = warning
+# Правильные пробелы у символов доступа к членам
+dotnet_diagnostic.SA1019.severity = warning
+# Правильные пробелы у операторов инкремента и декремента
+dotnet_diagnostic.SA1020.severity = warning
+# Правильные пробелы у знака минус
+dotnet_diagnostic.SA1021.severity = warning
+# Правильные пробелы у знака плюс
+dotnet_diagnostic.SA1022.severity = warning
+# Правильные пробелы у двоеточий
+dotnet_diagnostic.SA1024.severity = warning
+# Не использовать несколько пробельных символов подряд
+dotnet_diagnostic.SA1025.severity = warning
+# Не ставить пробел после new при создании неявно типизированного массива
+dotnet_diagnostic.SA1026.severity = warning
+# Правильно использовать табуляцию
+dotnet_diagnostic.SA1027.severity = warning
+# Не оставлять пробелы в конце строки
+dotnet_diagnostic.SA1028.severity = error
+# Добавлять this к локальным вызовам
+dotnet_diagnostic.SA1101.severity = warning
+# Не использовать пустые инструкции
+dotnet_diagnostic.SA1106.severity = error
+# Не размещать несколько инструкций на одной строке
+dotnet_diagnostic.SA1107.severity = error
+# Открывающая скобка должна быть на строке объявления
+dotnet_diagnostic.SA1110.severity = warning
+# Использовать встроенный псевдоним типа
+dotnet_diagnostic.SA1121.severity = error
+# Не объединять атрибуты
+dotnet_diagnostic.SA1133.severity = none
+# Правильно размещать директивы using
+dotnet_diagnostic.SA1200.severity = error
+# Объявлять модификатор доступа
+dotnet_diagnostic.SA1400.severity = error
+# Не опускать фигурные скобки
+dotnet_diagnostic.SA1503.severity = error
+# Документировать элементы
+dotnet_diagnostic.SA1600.severity = none
+# Документировать частичные элементы
+dotnet_diagnostic.SA1601.severity = none
+# Документировать элементы перечислений
+dotnet_diagnostic.SA1602.severity = none
+# Документировать параметры элементов
+dotnet_diagnostic.SA1611.severity = none
+# Документировать возвращаемое значение
+dotnet_diagnostic.SA1615.severity = none
+# Документировать параметры обобщённых типов
+dotnet_diagnostic.SA1618.severity = none
+# Не копировать и не вставлять документацию элементов
+dotnet_diagnostic.SA1625.severity = none
+# Файл должен иметь заголовок
+dotnet_diagnostic.SA1633.severity = none

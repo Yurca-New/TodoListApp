@@ -1,0 +1,322 @@
+## Игнорирование временных файлов Visual Studio, результатов сборки и файлов,
+## создаваемых популярными расширениями Visual Studio.
+## Актуальная версия: https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
+
+# Пользовательские файлы
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+# Пользовательские файлы MonoDevelop/Xamarin Studio
+*.userprefs
+# Автоматически создаваемые файлы Mono
+mono_crash.*
+# Результаты сборки
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+# Каталог кэша и настроек Visual Studio 2015/2017
+.vs/
+# Раскомментируйте, если задачи создают статические файлы проекта в wwwroot
+#wwwroot/
+# Автоматически создаваемые файлы Visual Studio 2017
+Generated\ Files/
+# Результаты тестов MSTest
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+# Результаты сборки проекта ATL
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+# Результаты измерения производительности
+BenchmarkDotNet.Artifacts/
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+# Генерация каркаса ASP.NET
+ScaffoldingReadMe.txt
+# StyleCop
+StyleCopReport.xml
+# Файлы, создаваемые Visual Studio
+*_i.c
+*_p.c
+*_h.h
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+# Файлы тестов Chutzpah
+_Chutzpah*
+# Файлы кэша Visual C++
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+# Профилировщик Visual Studio
+*.psess
+*.vsp
+*.vspx
+*.sap
+# Файлы трассировки Visual Studio
+*.e2e
+# Локальная рабочая область TFS 2012
+$tf/
+# Guidance Automation Toolkit
+*.gpState
+# ReSharper — расширение для разработки на .NET
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+# TeamCity — расширение для сборки
+_TeamCity*
+# DotCover — инструмент анализа покрытия кода
+*.dotCover
+# AxoCover — инструмент анализа покрытия кода
+.axoCover/*
+!.axoCover/settings.json
+# Coverlet — бесплатный кроссплатформенный инструмент покрытия кода
+coverage*.json
+coverage*.xml
+coverage*.info
+# Результаты покрытия кода Visual Studio
+*.coverage
+*.coveragexml
+# NCrunch
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+# MightyMoose
+*.mm.*
+AutoTest.Net/
+# Web Workbench (sass)
+.sass-cache/
+# Каталог результатов InstallShield
+[Ee]xpress/
+# DocProject — расширение для создания документации
+DocProject/buildhelp/
+DocProject/Help/*.HxT
+DocProject/Help/*.HxC
+DocProject/Help/*.hhc
+DocProject/Help/*.hhk
+DocProject/Help/*.hhp
+DocProject/Help/Html2
+DocProject/Help/html
+# Каталог Click-Once
+publish/
+# Результаты веб-публикации
+*.[Pp]ublish.xml
+*.azurePubxml
+# Закомментируйте следующую строку для сохранения настроек развёртывания в Git,
+# но строки подключения к БД (возможно, с паролями) останутся незашифрованными
+*.pubxml
+*.publishproj
+# Настройки публикации Microsoft Azure Web App. Закомментируйте следующую строку
+# для сохранения этих настроек в Git, но конфиденциальные данные в скриптах
+# останутся незашифрованными
+PublishScripts/
+# Пакеты NuGet
+*.nupkg
+# Пакеты символов NuGet
+*.snupkg
+# Каталог пакетов можно игнорировать благодаря восстановлению пакетов
+**/[Pp]ackages/*
+# Кроме build/, используемого как цель MSBuild
+!**/[Pp]ackages/build/
+# Раскомментируйте при необходимости; обычно файл создаётся заново по мере необходимости
+#!**/[Pp]ackages/repositories.config
+# Файлы project.json NuGet v3 создают дополнительные игнорируемые файлы
+*.nuget.props
+*.nuget.targets
+# Результаты сборки Microsoft Azure
+csx/
+*.build.csdef
+# Эмулятор Microsoft Azure
+ecf/
+rcf/
+# Каталоги и файлы пакетов приложений Windows Store
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+_pkginfo.txt
+*.appx
+*.appxbundle
+*.appxupload
+# Файлы кэша Visual Studio
+# Файлы с расширением .cache можно игнорировать
+*.[Cc]ache
+# Но сохранять каталоги, оканчивающиеся на .cache
+!?*.[Cc]ache/
+# Прочие файлы
+ClientBin/
+~$*
+*~
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+orleans.codegen.cs
+# Включение файлов строгих имён может представлять риск безопасности
+# (https://github.com/github/gitignore/pull/2483#issue-259490424)
+#*.snk
+# Существует несколько рабочих процессов; для игнорирования bower_components
+# раскомментируйте следующую строку (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
+#bower_components/
+# Проекты RIA/Silverlight
+Generated_Code/
+# Резервные копии и отчёты преобразования старых файлов проекта в новую версию
+# Visual Studio. Резервные копии не нужны, ведь у нас есть Git ;-)
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+*.rptproj.bak
+# Файлы SQL Server
+*.mdf
+*.ldf
+*.ndf
+# Проекты бизнес-аналитики
+*.rdl.data
+*.bim.layout
+*.bim_*.settings
+*.rptproj.rsuser
+*- [Bb]ackup.rdl
+*- [Bb]ackup ([0-9]).rdl
+*- [Bb]ackup ([0-9][0-9]).rdl
+# Microsoft Fakes
+FakesAssemblies/
+# Файл настроек расширения GhostDoc
+*.GhostDoc.xml
+# Инструменты Node.js для Visual Studio
+.ntvs_analysis.dat
+node_modules/
+# Журнал сборки Visual Studio 6
+*.plg
+# Файл параметров рабочей области Visual Studio 6
+*.opt
+# Автоматически создаваемый файл рабочей области Visual Studio 6 (открытые файлы и т. п.)
+*.vbw
+# Результаты сборки Visual Studio LightSwitch
+**/*.HTMLClient/GeneratedArtifacts
+**/*.DesktopClient/GeneratedArtifacts
+**/*.DesktopClient/ModelManifest.xml
+**/*.Server/GeneratedArtifacts
+**/*.Server/ModelManifest.xml
+_Pvt_Extensions
+# Менеджер зависимостей Paket
+.paket/paket.exe
+paket-files/
+# FAKE — инструмент сборки F#
+.fake/
+# Личные настройки CodeRush
+.cr/personal
+# Инструменты Python для Visual Studio (PTVS)
+__pycache__/
+*.pyc
+# Cake — раскомментируйте при использовании
+# tools/**
+# !tools/packages.config
+# Tabs Studio
+*.tss
+# Файл конфигурации Telerik JustMock
+*.jmconfig
+# Результаты сборки BizTalk
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+# Результаты анализа интерфейса OpenCover
+OpenCover/
+# Результаты локального запуска Azure Stream Analytics
+ASALocalRun/
+# Двоичный и структурированный журнал MSBuild
+*.binlog
+# Файл конфигурации отладчика GPU NVIDIA Nsight
+*.nvuser
+# Рабочий каталог MFractors (инструмент продуктивности Xamarin)
+.mfractor/
+# Локальная история Visual Studio
+.localhistory/
+# Временная база данных проверки работоспособности BeatPulse
+healthchecksdb
+# Каталог резервных копий инструмента преобразования Package Reference в Visual Studio 2017
+MigrationBackup/
+# Ionide (кроссплатформенные инструменты F# для VS Code)
+.ionide/
+# Fody — автоматически создаваемая XML-схема
+FodyWeavers.xsd
+
+# Локальные настройки редакторов
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.history/
+
+# Локальные настройки приложения и переменные окружения
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Локальные файлы SQLite
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Служебные файлы операционных систем
+.DS_Store
+Thumbs.db
+Desktop.ini

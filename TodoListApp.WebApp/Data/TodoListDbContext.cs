@@ -1,0 +1,89 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using TodoListApp.WebApp.Models.Entities;
+
+namespace TodoListApp.WebApp.Data;
+
+#pragma warning disable CA1515 // Keep the DbContext publicly accessible for tooling and callers.
+public class TodoListDbContext : IdentityDbContext<ApplicationUser>
+#pragma warning restore CA1515
+{
+    public TodoListDbContext(DbContextOptions<TodoListDbContext> options)
+        : base(options)
+    {
+    }
+
+    public DbSet<TodoList> TodoLists { get; set; } = null!;
+
+    public DbSet<TodoTask> TodoTasks { get; set; } = null!;
+
+    public DbSet<Tag> Tags { get; set; } = null!;
+
+    public DbSet<Comment> Comments { get; set; } = null!;
+
+    public DbSet<TodoTaskTag> TodoTaskTags { get; set; } = null!;
+
+    public DbSet<TodoListAccess> TodoListAccesses { get; set; } = null!;
+
+    protected override void OnModelCreating(
+        ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        builder.Entity<TodoList>()
+            .HasOne(x => x.Owner)
+            .WithMany(x => x.OwnedLists)
+            .HasForeignKey(x => x.OwnerId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<TodoTask>()
+            .HasOne(x => x.TodoList)
+            .WithMany(x => x.Tasks)
+            .HasForeignKey(x => x.TodoListId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TodoTask>()
+            .HasOne(x => x.Assignee)
+            .WithMany(x => x.AssignedTasks)
+            .HasForeignKey(x => x.AssigneeId)
+            .OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<TodoTaskTag>()
+            .HasKey(x => new
+            {
+                x.TodoTaskId,
+                x.TagId
+            });
+        builder.Entity<TodoTaskTag>()
+            .HasOne(x => x.TodoTask)
+            .WithMany(x => x.TodoTaskTags)
+            .HasForeignKey(x => x.TodoTaskId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TodoTaskTag>()
+            .HasOne(x => x.Tag)
+            .WithMany(x => x.TodoTaskTags)
+            .HasForeignKey(x => x.TagId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TodoListAccess>()
+            .HasKey(x => new
+            {
+                x.TodoListId,
+                x.UserId
+            });
+        builder.Entity<TodoListAccess>()
+            .HasOne(x => x.TodoList)
+            .WithMany(x => x.SharedAccess)
+            .HasForeignKey(x => x.TodoListId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TodoListAccess>()
+            .HasOne(x => x.User)
+            .WithMany(x => x.SharedLists)
+            .HasForeignKey(x => x.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<Comment>()
+            .HasOne(x => x.TodoTask)
+            .WithMany(x => x.Comments)
+            .HasForeignKey(x => x.TodoTaskId)
+            .OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<TodoList>()
+            .Property(x => x.Title)
+            .IsRequired()
+            .HasMaxLength(200);
+    }
+}

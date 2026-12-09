@@ -6,26 +6,37 @@ using TodoListApp.WebApp.Models.Enums;
 namespace TodoListApp.WebApp.Data;
 
 #pragma warning disable CA1515 // Keep the DbContext publicly accessible for tooling and callers.
+
+/// <summary>Provides access to to-do list and ASP.NET Core Identity data.</summary>
 public class TodoListDbContext : IdentityDbContext<ApplicationUser>
 #pragma warning restore CA1515
 {
+    /// <summary>Initializes a new instance of the <see cref="TodoListDbContext"/> class.</summary>
+    /// <param name="options">The database context configuration.</param>
     public TodoListDbContext(DbContextOptions<TodoListDbContext> options)
         : base(options)
     {
     }
 
+    /// <summary>Gets or sets the set of to-do lists.</summary>
     public DbSet<TodoList> TodoLists { get; set; } = null!;
 
+    /// <summary>Gets or sets the set of tasks.</summary>
     public DbSet<TodoTask> TodoTasks { get; set; } = null!;
 
+    /// <summary>Gets or sets the set of tags.</summary>
     public DbSet<Tag> Tags { get; set; } = null!;
 
+    /// <summary>Gets or sets the related comments.</summary>
     public DbSet<Comment> Comments { get; set; } = null!;
 
+    /// <summary>Gets or sets the associations between tasks and tags.</summary>
     public DbSet<TodoTaskTag> TodoTaskTags { get; set; } = null!;
 
+    /// <summary>Gets or sets the set of list access grants.</summary>
     public DbSet<TodoListAccess> TodoListAccesses { get; set; } = null!;
 
+    /// <inheritdoc/>
     protected override void OnModelCreating(
         ModelBuilder builder)
     {

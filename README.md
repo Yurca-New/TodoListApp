@@ -23,9 +23,9 @@
 
 ## Бэклог
 
-Функциональные требования к приложению описаны в документе [Функциональные требования](functional-requirements.md).
+Функциональные требования к приложению описаны в документе [Функциональные требования](https://github.com/aharshkalep/aspnet-practical-exercise/blob/main/functional-requirements.md).
 
-[Бэклог пользовательских историй](https://en.wikipedia.org/wiki/Product_backlog), которые необходимо реализовать, приведён в таблице ниже. Полный список историй с описаниями содержится в документе [Пользовательские истории](user-stories.md).
+[Бэклог пользовательских историй](https://en.wikipedia.org/wiki/Product_backlog), которые необходимо реализовать, приведён в таблице ниже. Полный список историй с описаниями содержится в документе [Пользовательские истории](https://github.com/aharshkalep/aspnet-practical-exercise/blob/main/user-stories.md).
 
 Рекомендации:
 * Отмечайте завершённые истории в файле [README.md](README.md). После реализации истории отметьте её в столбце «Выполнено?» (используйте «+» или любой другой текст). Это поможет наставнику, проверяющему проект, понять, какая функциональность реализована, а какая нет.
@@ -66,16 +66,117 @@
 
 ## Архитектура программного обеспечения
 
-Архитектура приложения описана в документе [Архитектура программного обеспечения](software-architecture.md).
+Архитектура приложения описана в документе [Архитектура программного обеспечения](https://github.com/aharshkalep/aspnet-practical-exercise/blob/main/software-architecture.md).
 
 ## Требования к решению
 
-Требования к приложению описаны в документе [Требования к решению](solution-requirements.md).
+Требования к приложению описаны в документе [Требования к решению](https://github.com/aharshkalep/aspnet-practical-exercise/blob/main/solution-requirements.md).
 
 ## План реализации
 
-[План реализации](delivery-plan.md) содержит список технических задач, распределённых по неделям, в которые эти задачи необходимо выполнить.
+[План реализации](https://github.com/aharshkalep/aspnet-practical-exercise/blob/main/delivery-plan.md) содержит список технических задач, распределённых по неделям, в которые эти задачи необходимо выполнить.
 
 ## Оценивание проекта
 
 Проект оценивается как по техническим критериям, так и по объёму и качеству реализации пользовательских историй.
+
+## Project implementation
+
+### Architecture
+
+The project uses the monolithic ASP.NET Core MVC architecture.
+
+### Technology stack
+
+- C#
+- .NET 10
+- ASP.NET Core MVC
+- Entity Framework Core
+- ASP.NET Core Identity
+- PostgreSQL
+- Npgsql
+- Razor Views
+- Bootstrap
+- StyleCop Analyzers
+
+### Prerequisites
+
+- .NET 10 SDK
+- PostgreSQL server
+- Entity Framework Core CLI tools
+
+### Database configuration
+
+Navigate to the web application directory:
+
+```bash
+cd TodoListApp.WebApp
+```
+
+Install EF Core CLI tools if necessary:
+
+```bash
+dotnet tool install --global dotnet-ef --version "10.0.16"
+```
+
+Restore dependencies:
+
+```bash
+dotnet restore
+```
+
+Configure the database connection using User Secrets:
+
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=todolist_db;Username=YOUR_USER;Password=YOUR_PASSWORD"
+```
+
+Replace the connection values with your PostgreSQL configuration.
+
+Apply database migrations:
+
+```bash
+dotnet ef database update -- --environment Development
+```
+
+### Database seeding
+
+Configure a strong development test password:
+
+```bash
+dotnet user-secrets set "SeedData:Password" "YOUR_TEST_PASSWORD"
+```
+
+Run the application with database seeding enabled:
+
+```bash
+dotnet run -- --SeedData:Enabled=true
+```
+
+Database seeding is available only in the Development environment.
+
+Development accounts:
+
+| Username | Email |
+|---|---|
+| seed.alice | alice@example.test |
+| seed.bob | bob@example.test |
+| seed.charlie | charlie@example.test |
+
+All development users initially use the configured seed password.
+
+### Running the application
+
+```bash
+dotnet run
+```
+
+Open the URL displayed in the terminal.
+
+### Project progress
+
+- [x] Phase 0 — Project Setup and Entity Framework
+- [ ] Phase 1 — To-Do Lists
+- [ ] Phase 2 — Tasks and Assigned Tasks
+- [ ] Phase 3 — Search and Tagging Tasks
+- [ ] Phase 4 — Comments, Users, Menu and UI

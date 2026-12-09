@@ -5,15 +5,17 @@ using TodoListApp.WebApp.Models.Enums;
 
 namespace TodoListApp.WebApp.Data;
 
-/// <summary>
-/// Initializes the database with development test data.
-/// </summary>
+/// <summary>Populates a development database with sample users and lists.</summary>
 internal static class DbInitializer
 {
     private const string AliceId = "seed-alice";
     private const string BobId = "seed-bob";
     private const string CharlieId = "seed-charlie";
 
+    /// <summary>Initializes the database with development test data.</summary>
+    /// <param name="serviceProvider">The application service provider.</param>
+    /// <param name="password">The initial password for development users.</param>
+    /// <returns>A task representing the asynchronous operation.</returns>
     public static async Task InitializeAsync(
         IServiceProvider serviceProvider,
         string password)
@@ -122,7 +124,6 @@ internal static class DbInitializer
     {
         var now = DateTime.UtcNow;
 
-        // Create to-do lists.
         var university = new TodoList
         {
             Title = "University",
@@ -147,7 +148,6 @@ internal static class DbInitializer
         context.TodoLists.AddRange(
             university, work, personal);
 
-        // Create tags.
         var urgent = new Tag { Name = "Urgent" };
         var study = new Tag { Name = "Study" };
         var development = new Tag { Name = "Development" };
@@ -155,7 +155,6 @@ internal static class DbInitializer
         context.Tags.AddRange(
             urgent, study, development);
 
-        // Create university tasks.
         var sqlTask = CreateTask(
             university,
             alice,
@@ -180,7 +179,6 @@ internal static class DbInitializer
             -1,
             TodoTaskStatus.Completed);
 
-        // Create work tasks.
         var websiteTask = CreateTask(
             work,
             bob,
@@ -205,7 +203,6 @@ internal static class DbInitializer
             -1,
             TodoTaskStatus.Completed);
 
-        // Create personal tasks.
         var groceriesTask = CreateTask(
             personal,
             charlie,
@@ -241,7 +238,6 @@ internal static class DbInitializer
             cleaningTask,
             bookTask);
 
-        // Create comments.
         context.Comments.AddRange(
             new Comment
             {
@@ -280,7 +276,6 @@ internal static class DbInitializer
                 Text = "The book is finished.",
             });
 
-        // Create relationships between tasks and tags.
         context.TodoTaskTags.AddRange(
             new TodoTaskTag
             {
@@ -328,7 +323,6 @@ internal static class DbInitializer
                 Tag = urgent,
             });
 
-        // Grant access to shared lists.
         context.TodoListAccesses.AddRange(
             new TodoListAccess
             {

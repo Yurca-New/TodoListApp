@@ -14,9 +14,39 @@ builder.Services.AddDbContext<TodoListDbContext>(options =>
     options.UseNpgsql(connectionString));
 
 builder.Services
-    .AddIdentity<ApplicationUser, IdentityRole>()
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        options.Lockout.DefaultLockoutTimeSpan =
+            TimeSpan.FromMinutes(5);
+
+        options.Lockout.MaxFailedAccessAttempts = 5;
+
+        options.Lockout.AllowedForNewUsers = true;
+    })
     .AddEntityFrameworkStores<TodoListDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Account/Login";
+
+    options.LogoutPath = "/Account/Logout";
+
+    options.AccessDeniedPath = "/Account/AccessDenied";
+
+    options.Cookie.Name = "TodoListApp.Auth";
+
+    options.Cookie.HttpOnly = true;
+
+    options.Cookie.SecurePolicy =
+        CookieSecurePolicy.Always;
+
+    options.Cookie.SameSite = SameSiteMode.Lax;
+
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+
+    options.SlidingExpiration = true;
+});
 
 builder.Services.AddControllersWithViews();
 

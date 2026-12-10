@@ -1,9 +1,9 @@
-namespace TodoListApp.WebApp.Controllers;
-
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using TodoListApp.WebApp.Models;
 
+namespace TodoListApp.WebApp.Controllers;
 #pragma warning disable CA1515 // ASP.NET Core MVC discovers public controllers.
 
 /// <summary>Serves the home, privacy, and error pages.</summary>
@@ -12,6 +12,7 @@ public class HomeController : Controller
 {
     /// <summary>Displays the home page.</summary>
     /// <returns>The home view.</returns>
+    [Authorize]
     public IActionResult Index()
     {
         return this.View();
